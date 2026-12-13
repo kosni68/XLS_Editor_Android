@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A sheet: header row and a 3 x 3 grid, inside the 66 dp safe zone of adaptive icons. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M30,37 A5,5 0 0 1 35,32 L73,32 A5,5 0 0 1 78,37 L78,45 L30,45 Z" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="4"
+        android:pathData="M35,32 L73,32 A5,5 0 0 1 78,37 L78,71 A5,5 0 0 1 73,76 L35,76 A5,5 0 0 1 30,71 L30,37 A5,5 0 0 1 35,32 Z" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3"
+        android:pathData="M30,55.5 L78,55.5 M30,66 L78,66 M46,45 L46,76 M62,45 L62,76" />
+</vector>

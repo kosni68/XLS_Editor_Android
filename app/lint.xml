@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lint>
+    <!-- "Excel 97-2003" is the product name, spelled with a hyphen. -->
+    <issue id="TypographyDashes" severity="ignore" />
+    <!-- Apache POI's signature code (unused here: the app makes no network calls). -->
+    <issue id="TrustAllX509TrustManager">
+        <ignore path="**/poi-ooxml-*.jar" />
+    </issue>
+    <!-- MainActivity only reads the content URI of VIEW/EDIT/SEND intents to open it;
+         it launches nothing from them. -->
+    <issue id="UnsafeIntentLaunch">
+        <ignore path="src/main/java/io/github/kosni68/xlseditor/MainActivity.kt" />
+    </issue>
+</lint>

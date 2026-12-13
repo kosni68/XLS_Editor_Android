@@ -202,6 +202,18 @@ class EditorViewModelTest {
     }
 
     @Test
+    fun closingWhileTypingKeepsTheText() {
+        val vm = newViewModel()
+        vm.selectCell(0, 0)
+        vm.settle()
+        vm.updateDraft(TextFieldValue("pas perdu"))
+        vm.requestClose()
+        vm.settle()
+        assertEquals(PendingAction.Close, vm.state.unsaved)
+        assertEquals("pas perdu", vm.text(0, 0))
+    }
+
+    @Test
     fun rowsAndSheetsCanBeAddedAndDeleted() {
         val vm = newViewModel(SpreadsheetFormat.XLS)
         vm.type(0, 0, "haut")

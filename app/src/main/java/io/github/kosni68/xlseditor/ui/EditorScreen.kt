@@ -90,7 +90,8 @@ fun EditorScreen(vm: EditorViewModel, snackbar: SnackbarHostState) {
         }
     }
     LaunchedEffect(state.focusEditor) {
-        if (state.focusEditor > 0) {
+        // Not after a rotation when nothing is being typed.
+        if (state.focusEditor > 0 && vm.draft != null) {
             editorFocus.requestFocus()
             keyboard?.show()
         }

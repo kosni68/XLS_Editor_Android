@@ -216,8 +216,11 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     private fun guardUnsaved(action: PendingAction): Boolean {
+        // Text still in the formula bar counts as a change: it is written just below,
+        // but the document only reports it as modified once the worker has run.
+        val typing = draft?.let { it.text != draftOriginal } == true
         commitDraft()
-        if (state.doc?.modified != true) return false
+        if (state.doc?.modified != true && !typing) return false
         state = state.copy(unsaved = action)
         return true
     }
@@ -800,7 +803,10 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
 
     private fun applyPublished(p: Published, select: CellRange?, reveal: Boolean) {
         val doc = state.doc ?: return
-        val sheetChanged = doc.activeSheet != p.active || state.sheet?.sheetName != p.snapshot.sheetName
+        // Another sheet is shown when its index changed, or when the active one was deleted
+        // (a rename keeps the sheet, its selection and scroll position).
+        val sheetChanged = doc.activeSheet != p.active ||
+            (state.sheet?.sheetName != p.snapshot.sheetName && doc.sheets.size != p.sheets.size)
         val selection = when {
             select != null -> Selection.range(p.snapshot, select.clampTo(p.snapshot))
             sheetChanged -> sheetSelections[p.active] ?: Selection.cell(p.snapshot, 0, 0)
